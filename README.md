@@ -1420,3 +1420,76 @@ host_bamboo()
 
 pet_the_piggy()
 ```
+### Final Mushrooms upgrade! 
+__map_guild__
+``` python
+from map_guild import *
+from movement import goto
+
+do_a_flip()
+
+clear()
+host_map()
+read_map()
+harvest()
+
+pet_the_piggy()
+```
+### Unlocking `dinosaurs (I)`
+__cactus__
+``` python
+mid = get_world_size() / 2
+def sort():
+	for dir in {North, East}:
+		if measure(dir) == None:
+			continue
+		if min(measure(), measure(dir)) == measure(dir):
+			swap(dir)
+	for dir in {South, West}:
+		if measure(dir) == None:
+			continue
+		if max(measure(), measure(dir)) == measure(dir):
+			swap(dir)
+
+def sol_n(n=2):
+	for x in range(n):
+		for y in range(n):
+			goto(mid+x, mid+y)
+			plow()
+			plant(Entities.Cactus)
+			while not(can_harvest()):
+				use_item(Items.Water)
+	for _ in range(2):
+		for x in range(n):
+			for y in range(n):
+				goto(mid+x, mid+y)
+				sort()
+		do_a_flip()
+	harvest()
+
+if __name__ == "__main__":
+	sol_n(4)
+```
+### Unlocking `mazes (II)`
+__cactus__
+``` python
+...
+
+def sol_n(n=2):
+	for x in range(n):
+		for y in range(n):
+			goto(mid+x, mid+y)
+			plow()
+			plant(Entities.Cactus)
+			while not(can_harvest()):
+				use_item(Items.Water)
+	for _ in range(n-2):
+			for x in range(n):
+				for y in range(n):
+					goto(mid+x, mid+y)
+					sort()
+			do_a_flip()
+		harvest()
+```
+###
+(`mazes (III)`, `dinosaurs (II)`, `dinosaurs (III)` unlocked during experiments)
